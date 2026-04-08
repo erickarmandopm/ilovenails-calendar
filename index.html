@@ -349,10 +349,11 @@
 
       const inicio = `${año}${mes}${dia}T${hora}${min}00`;
 
-      // Calcular fin sumando duración
+      // Calcular fin en hora local (sin convertir a UTC)
       const fechaInicio = new Date(`${año}-${mes}-${dia}T${hora}:${min}:00`);
       const fechaFin    = new Date(fechaInicio.getTime() + duracion * 60000);
-      const finStr = fechaFin.toISOString().replace(/[-:]/g, '').split('.')[0];
+      const pad = n => String(n).padStart(2, '0');
+      const finStr = `${fechaFin.getFullYear()}${pad(fechaFin.getMonth()+1)}${pad(fechaFin.getDate())}T${pad(fechaFin.getHours())}${pad(fechaFin.getMinutes())}00`;
 
       const ics = [
         'BEGIN:VCALENDAR',
@@ -383,7 +384,8 @@
       const url  = URL.createObjectURL(blob);
       const a    = document.createElement('a');
       a.href     = url;
-      a.download = 'cita-ilovenails.ics';
+      const nombreArchivo = `cita-${nombre.replace(/\s+/g,'-').toLowerCase()}-${año}${mes}${dia}.ics`;
+      a.download = nombreArchivo;
       a.click();
       URL.revokeObjectURL(url);
 
