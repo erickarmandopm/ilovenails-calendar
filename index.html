@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu cita en I Love Nails CDMX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #fce4ec 50%, #fff8ed 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(255, 107, 157, 0.15);
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card__header {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff3131 100%);
+      padding: 32px 28px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card__header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .card__header::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: -30px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .brand {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 8px;
+    }
+
+    .card__title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card__subtitle {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.85);
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nail-icon {
+      font-size: 2.8rem;
+      margin-bottom: 12px;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card__body {
+      padding: 28px;
+    }
+
+    .greeting {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .greeting strong {
+      color: #ff6b9d;
+    }
+
+    .details {
+      background: #fff5f9;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid #ffd6e7;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ffe4f0;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-row:first-child {
+      padding-top: 0;
+    }
+
+    .detail-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .detail-content {
+      flex: 1;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ff6b9d;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .btn-calendar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff3131 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+      text-decoration: none;
+    }
+
+    .btn-calendar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 107, 157, 0.55);
+    }
+
+    .btn-calendar:active {
+      transform: translateY(0);
+    }
+
+    .btn-icon { font-size: 1.3rem; }
+
+    .hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #aaa;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .card__footer {
+      background: #fafafa;
+      border-top: 1px solid #f0f0f0;
+      padding: 16px 28px;
+      text-align: center;
+    }
+
+    .card__footer p {
+      font-size: 0.78rem;
+      color: #bbb;
+    }
+
+    .card__footer a {
+      color: #ff6b9d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Estado de error */
+    .error-state {
+      text-align: center;
+      padding: 40px 28px;
+    }
+
+    .error-state .error-icon { font-size: 3rem; margin-bottom: 16px; }
+    .error-state h2 { color: #1a1a1a; margin-bottom: 8px; }
+    .error-state p { color: #888; font-size: 0.9rem; }
+
+    /* Confirmación después de descargar */
+    .success-msg {
+      display: none;
+      background: #f0fff4;
+      border: 1px solid #b2f5c8;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #2d6a4f;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <!-- Se renderiza con JS -->
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nombre   = params.get('nombre')   || '';
+    const fecha    = params.get('fecha')    || '';   // formato: YYYYMMDDTHHmmss
+    const servicio = params.get('servicio') || '';
+    const empleada = params.get('empleada') || '';
+    const duracion = parseInt(params.get('duracion') || '60', 10);
+    const sucursal = params.get('sucursal') || 'I Love Nails CDMX';
+
+    const card = document.getElementById('card');
+
+    if (!nombre || !fecha || !servicio) {
+      card.innerHTML = `
+        <div class="error-state">
+          <div class="error-icon">🔗</div>
+          <h2>Enlace inválido</h2>
+          <p>Este enlace no tiene la información necesaria.<br/>Contacta al salón por WhatsApp.</p>
+        </div>
+      `;
+    } else {
+      // Parsear fecha legible
+      const año  = fecha.substring(0, 4);
+      const mes  = fecha.substring(4, 6);
+      const dia  = fecha.substring(6, 8);
+      const hora = fecha.substring(9, 11);
+      const min  = fecha.substring(11, 13);
+
+      const fechaObj = new Date(`${año}-${mes}-${dia}T${hora}:${min}:00`);
+      const fechaLegible = fechaObj.toLocaleString('es-MX', {
+        weekday: 'long', year: 'numeric', month: 'long',
+        day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      card.innerHTML = `
+        <div class="card__header">
+          <span class="nail-icon">💅</span>
+          <div class="brand">I Love Nails CDMX</div>
+          <h1 class="card__title">¡Tu cita está confirmada!</h1>
+          <p class="card__subtitle">Agrégala a tu calendario para no olvidarla</p>
+        </div>
+
+        <div class="card__body">
+          <p class="greeting">Hola <strong>${escapeHtml(nombre)}</strong>, aquí están los detalles de tu cita:</p>
+
+          <div class="details">
+            <div class="detail-row">
+              <span class="detail-icon">📅</span>
+              <div class="detail-content">
+                <div class="detail-label">Fecha y hora</div>
+                <div class="detail-value">${fechaLegible}</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">💅</span>
+              <div class="detail-content">
+                <div class="detail-label">Servicio</div>
+                <div class="detail-value">${escapeHtml(servicio)}</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">👩</span>
+              <div class="detail-content">
+                <div class="detail-label">Tu especialista</div>
+                <div class="detail-value">${escapeHtml(empleada)}</div>
+              </div>
+            </div>
+            <div class="detail-row">
+              <span class="detail-icon">📍</span>
+              <div class="detail-content">
+                <div class="detail-label">Sucursal</div>
+                <div class="detail-value">${escapeHtml(sucursal)}</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn-calendar" onclick="descargarICS()">
+            <span class="btn-icon">📆</span>
+            Agregar a mi calendario
+          </button>
+
+          <div class="hint">Funciona con Google Calendar, Apple Calendar y Outlook</div>
+          <div class="success-msg" id="successMsg">✅ ¡Listo! Abre el archivo descargado para agregar la cita a tu calendario.</div>
+        </div>
+
+        <div class="card__footer">
+          <p>¿Necesitas cancelar o cambiar tu cita?<br/>
+          <a href="https://wa.me/5215573620373">Escríbenos por WhatsApp</a></p>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function descargarICS() {
+      const año  = fecha.substring(0, 4);
+      const mes  = fecha.substring(4, 6);
+      const dia  = fecha.substring(6, 8);
+      const hora = fecha.substring(9, 11);
+      const min  = fecha.substring(11, 13);
+
+      const inicio = `${año}${mes}${dia}T${hora}${min}00`;
+
+      // Calcular fin sumando duración
+      const fechaInicio = new Date(`${año}-${mes}-${dia}T${hora}:${min}:00`);
+      const fechaFin    = new Date(fechaInicio.getTime() + duracion * 60000);
+      const finStr = fechaFin.toISOString().replace(/[-:]/g, '').split('.')[0];
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//I Love Nails CDMX//ES',
+        'METHOD:PUBLISH',
+        'BEGIN:VEVENT',
+        `DTSTART;TZID=America/Mexico_City:${inicio}`,
+        `DTEND;TZID=America/Mexico_City:${finStr.replace('T', 'T')}`,
+        `SUMMARY:Tu cita en I Love Nails CDMX`,
+        `DESCRIPTION:Servicio: ${servicio}\\nEspecialista: ${empleada}\\nSucursal: ${sucursal}\\n\\n¿Necesitas cambiar tu cita? Escríbenos al 55 7362 0373`,
+        `LOCATION:${sucursal}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT24H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Recordatorio: tu cita en I Love Nails CDMX es mañana',
+        'END:VALARM',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT2H',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Tu cita en I Love Nails CDMX es en 2 horas',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'cita-ilovenails.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
